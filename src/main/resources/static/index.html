@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Task Scheduler</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container glass-panel">
+        <header>
+            <div class="header-content">
+                <h1><i class="fa-solid fa-layer-group"></i> Task Scheduler</h1>
+                <p>Intelligent scheduling system for Prof. Chibaya</p>
+            </div>
+            <div class="controls">
+                <button id="btn-execute-task" class="btn btn-primary" style="background: #e67e22;"><i class="fa-solid fa-play"></i> Execute Next Task</button>
+                <button id="btn-add-task" class="btn btn-primary" style="background: var(--success);"><i class="fa-solid fa-plus"></i> Add Task</button>
+                <button id="btn-undo" class="btn btn-icon" title="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+                <button id="btn-redo" class="btn btn-icon" title="Redo"><i class="fa-solid fa-rotate-right"></i></button>
+            </div>
+        </header>
+
+        <main>
+
+
+            <section class="task-views">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="priority-tasks">Pending Tasks (BST)</button>
+                    <button class="tab-btn" data-tab="stack-tasks">Completed Tasks (Stack)</button>
+                    <button class="tab-btn" data-tab="log-tasks">System Log (DLL)</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search by Task ID...">
+                    <button id="btn-search" class="btn btn-secondary"><i class="fa-solid fa-search"></i> Search</button>
+                </div>
+
+                <div id="priority-tasks" class="tab-content active">
+                    <div class="task-list" id="list-priority"></div>
+                </div>
+                <div id="stack-tasks" class="tab-content">
+                    <div class="task-list" id="list-stack"></div>
+                </div>
+                <div id="log-tasks" class="tab-content">
+                    <div class="task-list" id="list-log"></div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Search Result Modal -->
+        <div id="search-modal" class="modal">
+            <div class="modal-content glass-panel">
+                <span class="close-btn" data-close="search-modal">&times;</span>
+                <h2>Search Result</h2>
+                <div id="search-result-content"></div>
+            </div>
+        </div>
+
+        <!-- Add Task Modal -->
+        <div id="add-task-modal" class="modal">
+            <div class="modal-content glass-panel">
+                <span class="close-btn" data-close="add-task-modal">&times;</span>
+                <h2>Add New Task</h2>
+                <form id="task-form">
+                    <div class="form-group">
+                        <input type="text" id="task-title" placeholder="Task Title" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-priority">Priority (1 = Highest)</label>
+                            <input type="number" id="task-priority" min="1" max="10" value="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-deadline">Deadline</label>
+                            <input type="date" id="task-deadline" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-plus"></i> Add Task</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main App Content Ends Here -->
+    </div>
+
+    <!-- Notification Side Panel -->
+    <aside id="notification-panel" class="side-panel glass-panel">
+        <div class="panel-header">
+            <h2><i class="fa-solid fa-bell"></i> Notifications</h2>
+        </div>
+        <div id="toast-container" class="toast-container"></div>
+    </aside>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
